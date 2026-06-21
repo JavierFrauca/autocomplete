@@ -1,0 +1,72 @@
+{
+  "name": "claude-autocomplete",
+  "displayName": "Claude Autocomplete",
+  "description": "Inline code completion powered by your local Claude Code CLI (claude -p). No API key needed.",
+  "version": "0.0.3",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeAutocomplete.trigger",
+        "title": "Claude: Trigger Inline Completion"
+      },
+      {
+        "command": "claudeAutocomplete.showLog",
+        "title": "Claude: Show Autocomplete Log"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "claudeAutocomplete.trigger",
+        "key": "ctrl+alt+\\",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Autocomplete",
+      "properties": {
+        "claudeAutocomplete.command": {
+          "type": "string",
+          "default": "claude",
+          "description": "Command or full path of the Claude CLI."
+        },
+        "claudeAutocomplete.model": {
+          "type": "string",
+          "default": "haiku",
+          "description": "Model alias passed to `claude --model` (haiku is fastest)."
+        },
+        "claudeAutocomplete.prefixLines": {
+          "type": "number",
+          "default": 80,
+          "description": "How many lines before the cursor to send as context."
+        },
+        "claudeAutocomplete.suffixLines": {
+          "type": "number",
+          "default": 20,
+          "description": "How many lines after the cursor to send as context."
+        },
+        "claudeAutocomplete.automatic": {
+          "type": "boolean",
+          "default": true,
+          "description": "Fire completions automatically while typing (after a pause). Off = manual trigger only (Ctrl+Alt+\\). Note: each pause spends Claude quota."
+        },
+        "claudeAutocomplete.debounceMs": {
+          "type": "number",
+          "default": 500,
+          "description": "How long to wait (ms) after you stop typing before requesting a completion, in automatic mode."
+        }
+      }
+    }
+  }
+}
